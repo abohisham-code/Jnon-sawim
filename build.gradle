@@ -5,9 +5,8 @@ buildscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.0.4'
+        classpath 'com.android.tools.build:gradle:3.1.4'
         classpath 'com.google.gms:google-services:3.2.1'
-        classpath "io.realm:realm-gradle-plugin:10.15.0"
     }
 }
 

@@ -7,15 +7,18 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      # sdkmanager needs a modern JDK; Gradle 4.4 / AGP 3.1.4 need JDK 8.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 11
+          java-version: 17
       - name: Install Android SDK 27
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-27" "build-tools;27.0.3"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
       - name: Build debug APK
         run: |
           chmod +x gradlew
